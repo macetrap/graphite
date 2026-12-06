@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Graphite runs a language model directly on the TI-84 Plus CE. Try the model in your browser or download it for your calculator.">
+  <meta name="theme-color" content="#141514">
+  <title>Graphite — Intelligence, condensed.</title>
+  <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <a class="nameplate" href="#top">Graphite<span class="name-dot">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#playground">Playground</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#technical">Technical</a>
+    </nav>
+    <a class="head-download" href="#download">Download <span>1.4</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <canvas class="field" aria-hidden="true"></canvas>
+        <div class="stage-grid" aria-hidden="true"></div>
+        <div class="hero-rail mono">
+          <span>TI-84 Plus CE</span>
+          <button class="field-mode" type="button" aria-pressed="false" aria-label="Alternate field view" title="Alternate field view"><i aria-hidden="true"></i></button>
+        </div>
+        <h1 class="hero-title" id="hero-title"><span>GRAPHITE</span></h1>
+        <div class="device-position">
+          <div class="device-lift"><div class="calculator calc-model hero-calculator" aria-hidden="true">
+            <img class="model-face" src="assets/ti84-ce-press.webp" width="373" height="832" alt="" fetchpriority="high">
+            <div class="capture"><img src="assets/ce14-chat.png" alt="" width="320" height="240"></div>
+          </div></div>
+        </div>
+        <div class="hero-copy">
+          <p>Intelligence,<br>condensed.</p>
+          <a class="button button-signal" href="#playground">Try Graphite <span aria-hidden="true" class="key-icon">⏎</span></a>
+        </div>
+      </div>
+      <div class="hero-bottom mono"><a href="#about">Explore Graphite <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <div><h2 id="about-title">A language model<br>on a graphing calculator<span>.</span></h2>
+      <p>Graphite reads its weights from the TI-84 Plus CE’s Flash storage and generates an answer one character at a time, entirely offline.</p></div>
+    </section>
+
+    <section class="playground wrap" id="playground" aria-labelledby="play-title">
+      <div class="play-heading"><h2 class="display" id="play-title">Talk to<br>Graphite<span>.</span></h2><p>Each prompt starts fresh. Graphite can give incorrect answers.</p></div>
+      <div class="terminal">
+        <div class="terminal-top mono"><div class="terminal-state" id="state" data-state="idle" role="status"></div><button class="flat-control" id="reset" type="button" disabled>Reset</button></div>
+        <div class="terminal-body">
+          <div class="console" id="console" role="region" aria-label="Conversation transcript" tabindex="0">
+            <div class="console-idle" id="console-idle"><p>Ask a question.</p></div>
+            <div id="transcript"></div>
+          </div>
+          <div class="terminal-progress"><progress id="progress" aria-label="Inference progress" max="1" value="0"></progress></div>
+          <form id="prompt-form" class="prompt-form">
+            <label class="sr-only" for="prompt">Graphite prompt</label>
+            <input id="prompt" name="prompt" type="text" inputmode="text" maxlength="72" placeholder="Type a question…" autocomplete="off" spellcheck="false" required aria-describedby="prompt-limit">
+            <button class="button button-signal" id="run" type="submit">Run <span class="key-icon" aria-hidden="true">⏎</span></button>
+            <button class="button button-outline" id="stop" type="button" hidden>Stop</button>
+          </form>
+        </div>
+        <div class="terminal-bottom mono">
+          <div class="examples" aria-label="Example prompts"><button type="button" data-prompt="1+1">1+1</button><button type="button" data-prompt="capital of france?">Capital of France?</button><button type="button" data-prompt="what is gravity?">What is gravity?</button></div>
+          <div class="terminal-settings"><label for="creativity">Creativity</label><select id="creativity"><option value="0" selected>0 · Greedy</option><option value="5">5 · Default on CE</option><option value="9">9 · High</option></select><span id="prompt-limit">72 ASCII chars</span></div>
+        </div>
+        <noscript><p class="noscript">Enable JavaScript to run Graphite in this browser.</p></noscript>
+      </div>
+    </section>
+
+    <section class="hardware" id="hardware" aria-labelledby="hardware-title">
+      <div class="wrap">
+        <div class="hardware-layout">
+          <figure class="hardware-art">
+            <div class="hardware-grid" aria-hidden="true"></div>
+            <div class="calculator calc-model study-calculator">
+              <img class="model-face" src="assets/ti84-ce-press.webp" width="373" height="832" alt="" loading="lazy">
+              <div class="capture"><img id="capture" src="assets/ce14-chat.png" width="320" height="240" alt="Graphite 1.4 chat in CEmu" loading="lazy"></div>
+            </div>
+          </figure>
+          <div class="hardware-copy">
+            <h2 class="display" id="hardware-title">Made for<br>the keypad<span>.</span></h2>
+            <div class="screen-controls" role="group" aria-label="Calculator screen captures">
+              <button type="button" data-screen="chat" aria-pressed="true"><span>Chat</span></button>
+              <button type="button" data-screen="stats" aria-pressed="false"><span>Neural statistics</span></button>
+              <button type="button" data-screen="modes" aria-pressed="false"><span>Performance modes</span></button>
+            </div>
+            <p class="screen-description" id="screen-description" role="status">Press 2nd, then ALPHA to lock letter entry. Press ENTER to submit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="technical wrap" id="technical" aria-labelledby="technical-title">
+      <div class="tech-layout">
+        <div><h2 class="display" id="technical-title">Inside<br>the model<span>.</span></h2><p>A character-level, decoder-only transformer with signed 8-bit weight tables and a shared input and output embedding.</p></div>
+        <dl class="specs mono">
+          <div><dt>Learned parameters</dt><dd>325,516</dd></div>
+          <div><dt>Model binary</dt><dd>381,808 B</dd></div>
+          <div><dt>Transformer layers</dt><dd>4</dd></div>
+          <div><dt>Attention heads</dt><dd>4</dd></div>
+          <div><dt>Context positions</dt><dd>128</dd></div>
+        </dl>
+      </div>
+      <div class="bench">
+        <div class="bench-ce">
+          <h3>Calculator emulation</h3><p>Graphite 1.4 Quality mode, CEmu at 100% speed, deterministic seed 1. Times cover the full answer after initialization.</p>
+          <dl><div><dt><code>1+1</code></dt><dd>16.71 s</dd></div><div><dt><code>capital of france?</code></dt><dd>75.32 s</dd></div></dl>
+        </div>
+        <div><h3>Browser inference</h3><p>The playground runs the floating-point backend in a WebAssembly worker. Reported times measure generation on your device.</p></div>
+      </div>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="download-layout">
+          <h2 class="display" id="download-title">Take it<br>offline<span>.</span></h2>
+          <div id="usb-installer" class="usb-installer">
+            <ol class="usb-stages" aria-label="USB installation steps">
+              <li data-usb-stage="connect" aria-current="step">Connect</li>
+              <li data-usb-stage="install">Install</li>
+              <li data-usb-stage="launch">Launch</li>
+            </ol>
+            <p>Plug in your TI-84 Plus CE with a USB data cable. To run Graphite, use its existing entry in APPS or a compatible native-program launcher.</p>
+            <div class="usb-feedback">
+              <p id="usb-info"></p>
+              <p id="usb-status" role="status" aria-live="polite" aria-atomic="true"></p>
+              <progress id="usb-progress" aria-label="Graphite transfer progress" value="0" hidden></progress>
+            </div>
+            <label class="usb-check" id="usb-launcher-row" hidden>
+              <input type="checkbox" id="usb-launcher">
+              <span>I already have a working native-program launcher.</span>
+            </label>
+            <label class="usb-check" id="usb-replacement" hidden>
+              <input type="checkbox" id="usb-replace">
+              <span>Replace these existing files <strong id="usb-existing"></strong></span>
+            </label>
+            <div class="usb-actions">
+              <button class="button button-dark" type="button" id="usb-connect" hidden>Connect calculator</button>
+              <button class="button button-dark" type="button" id="usb-send" hidden>Install Graphite</button>
+              <button class="usb-secondary" type="button" id="usb-stop" hidden>Stop transfer</button>
+              <button class="usb-secondary" type="button" id="usb-disconnect" hidden>Disconnect</button>
+              <a class="usb-secondary" href="downloads/Graphite-Credits-Update-Calculator-Kit.zip" download>Download ZIP <span>4.9 MiB</span></a>
+            </div>
+          </div>
+        </div>
+        <details class="install">
+          <summary>USB troubleshooting</summary>
+          <div><p>Turn on the calculator and return to its home screen. Use a USB data cable. Close TI Connect CE and other calculator tabs before connecting in desktop Chrome or Edge. If the browser or an existing driver blocks access, use the ZIP and TI Connect CE. A stopped transfer can leave completed files in Archive.</p><a class="underlined" href="installer/NOTICE.txt">WebUSB source and license notices</a></div>
+        </details>
+        <details class="install"><summary>Installation instructions</summary><div><p>Use a TI-84 Plus CE with a working native-program launcher. The project tested OS 5.8.2 in CEmu.</p><ol><li>Extract the kit and open TI Connect CE with your calculator connected by USB.</li><li>Send the nine files from <code>SEND-TO-CALCULATOR</code>. Keep <code>GRAPHITE.8xp</code> and all seven model AppVars in Archive.</li><li>Open Graphite from your existing native launcher and wait for Ready.</li></ol><a class="underlined" href="https://education.ti.com/en/products/computer-software/ti-connect-ce-sw">Get TI Connect CE</a></div></details>
+        <details class="install">
+          <summary>need support?</summary>
+          <div><p>if you need help with installing anything or something isnt working for you, feel free to dm me on discord! my username is macetrap</p></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot wrap">
+    <a href="#top" class="nameplate">Graphite<span class="name-dot">.</span></a>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+  <script type="module" src="installer/install.js"></script>
+</body>
+</html>
